@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Reja tahrirlash</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", system-ui, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at 30% 20%, #1e3a5f, #0f172a 70%);
+            color: #e2e8f0;
+            padding: 30px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 580px;
+            background: rgba(20, 25, 45, 0.48);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border-radius: 28px;
+            border: 1px solid rgba(255,255,255,0.08);
+            box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+            padding: 40px 36px;
+            overflow: hidden;
+        }
+
+        h1 {
+            font-size: 34px;
+            font-weight: 700;
+            text-align: center;
+            background: linear-gradient(90deg, #a5b4fc, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 40px;
+            letter-spacing: -0.5px;
+        }
+
+        .form-group {
+            margin-bottom: 28px;
+        }
+
+        label {
+            display: block;
+            font-size: 15px;
+            font-weight: 600;
+            color: #cbd5e1;
+            margin-bottom: 10px;
+        }
+
+        input[type="text"],
+        input[type="date"],
+        select {
+            width: 100%;
+            padding: 14px 20px;
+            border-radius: 999px;
+            border: none;
+            background: rgba(255,255,255,0.09);
+            color: white;
+            font-size: 15px;
+            backdrop-filter: blur(10px);
+            transition: all 0.25s;
+        }
+
+        input::placeholder {
+            color: #94a3b8;
+        }
+
+        input:focus,
+        select:focus {
+            background: rgba(255,255,255,0.16);
+            box-shadow: 0 0 0 3px rgba(59,130,246,0.35);
+            outline: none;
+        }
+
+        select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23cbd5e1' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 20px center;
+            background-size: 12px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 16px;
+            margin-top: 40px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 14px 24px;
+            border-radius: 999px;
+            font-size: 15px;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+        }
+
+        .btn.save {
+            background: linear-gradient(135deg, #3b82f6, #6366f1);
+            color: white;
+            box-shadow: 0 4px 20px rgba(59,130,246,0.35);
+        }
+
+        .btn.save:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(59,130,246,0.5);
+        }
+
+        .btn.cancel {
+            background: rgba(248,113,113,0.18);
+            color: #fca5a5;
+            border: 1px solid rgba(248,113,113,0.35);
+        }
+
+        .btn.cancel:hover {
+            background: rgba(248,113,113,0.3);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Rejani tahrirlash</h1>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label for="title">Sarlavha</label>
+            <input type="text" id="title" name="title" value="{{ task.title }}" placeholder="Vazifa sarlavhasi" required>
+        </div>
+
+        <div class="form-group">
+            <label for="details">Batafsil ma'lumot</label>
+            <input type="text" id="details" name="details" value="{{ task.details|default:'' }}" placeholder="Qo‘shimcha ma'lumot (ixtiyoriy)">
+        </div>
+
+        <div class="form-group">
+            <label for="deadline">Muddat</label>
+            <input type="date" id="deadline" name="deadline" value="{{ task.deadline|date:'Y-m-d' }}" required>
+        </div>
+
+        <div class="form-group">
+            <label for="status">Holati</label>
+            <select id="status" name="status">
+                <option value="Not Started" {% if task.status == 'Not Started' %}selected{% endif %}>Not Started</option>
+                <option value="In Progress" {% if task.status == 'In Progress' %}selected{% endif %}>In Progress</option>
+                <option value="Completed" {% if task.status == 'Completed' %}selected{% endif %}>Completed</option>
+            </select>
+        </div>
+
+        <div class="buttons">
+            <button type="submit" class="btn save">Saqlash</button>
+            <a href="{% url 'home' %}" class="btn cancel">Bekor qilish</a>
+        </div>
+    </form>
+
+</div>
+
+</body>
+</html>

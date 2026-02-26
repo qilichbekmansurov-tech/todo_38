@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Vazifani o‘chirish</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", system-ui, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at 30% 20%, #1e3a5f, #0f172a 70%);
+            color: #e2e8f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 520px;
+            background: rgba(20, 25, 45, 0.48);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border-radius: 28px;
+            border: 1px solid rgba(255,255,255,0.08);
+            box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+            padding: 48px 40px;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(90deg, #a5b4fc, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 24px;
+            letter-spacing: -0.5px;
+        }
+
+        p {
+            font-size: 17px;
+            color: #cbd5e1;
+            margin-bottom: 32px;
+            line-height: 1.5;
+        }
+
+        .task-title {
+            color: #fca5a5;
+            font-weight: 600;
+            word-break: break-word;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .btn {
+            flex: 1;
+            max-width: 220px;
+            padding: 14px 24px;
+            border-radius: 999px;
+            font-size: 15px;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            border: none;
+        }
+
+        .btn.delete {
+            background: linear-gradient(135deg, #ef4444, #f87171);
+            color: white;
+            box-shadow: 0 4px 20px rgba(239,68,68,0.35);
+        }
+
+        .btn.delete:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(239,68,68,0.5);
+        }
+
+        .btn.cancel {
+            background: rgba(255,255,255,0.08);
+            color: #cbd5e1;
+            border: 1px solid rgba(255,255,255,0.15);
+        }
+
+        .btn.cancel:hover {
+            background: rgba(255,255,255,0.18);
+            color: white;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h2>O‘chirishni tasdiqlaysizmi?</h2>
+
+    <p>
+        <span class="task-title">{{ task.title }}</span> vazifasini o‘chirmoqchimisiz?
+    </p>
+
+    <form method="post" action="{% url 'delete' task.id %}">
+        {% csrf_token %}
+
+        <div class="buttons">
+            <button type="submit" class="btn delete">Ha, o‘chirish</button>
+            <a href="{% url 'task_list' %}" class="btn cancel">Yo‘q, qaytish</a>
+        </div>
+    </form>
+
+</div>
+
+</body>
+</html>
